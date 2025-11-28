@@ -1,0 +1,94 @@
+// db_seed.js
+// Commande d'insertion des 10 documents dans la collection Contrats
+db.Contrats.insertMany([
+  {
+    "id_document": "CONTRAT-C001-REER-24",
+    "type_contrat": "REER",
+    "client_ref": { "nas_client": "CLI001", "nom_complet": "Alice Smith" },
+    "vendeur_ref": { "nas_vendeur": "VEN010", "nom_complet": "Luc Dupont" },
+    "produit_ref": { "id_compte_sql": "C001", "date_achat": "2024-01-15" },
+    "clauses_contrat": { "taux_interet": 0.045, "terme_ans": 5, "conditions_speciales": "Rachat anticipé interdit" },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C002-AVIE-24",
+    "type_contrat": "Assurance-Vie",
+    "client_ref": { "nas_client": "CLI002", "nom_complet": "Bob Johnson" },
+    "vendeur_ref": { "nas_vendeur": "VEN010", "nom_complet": "Luc Dupont" },
+    "produit_ref": { "id_compte_sql": "C002", "date_achat": "2024-02-20" },
+    "clauses_contrat": { "montant_assure": 250000, "beneficiaire": "Epouse", "prime_mensuelle": 250 },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C003-REER-23",
+    "type_contrat": "REER",
+    "client_ref": { "nas_client": "CLI003", "nom_complet": "Claire Martin" },
+    "vendeur_ref": { "nas_vendeur": "VEN025", "nom_complet": "Marie-Eve Roy" },
+    "produit_ref": { "id_compte_sql": "C003", "date_achat": "2023-11-05" },
+    "clauses_contrat": { "taux_interet": 0.040, "terme_ans": 3, "conditions_speciales": "Plan d'investissement agressif" },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C004-REER-24",
+    "type_contrat": "REER",
+    "client_ref": { "nas_client": "CLI004", "nom_complet": "David Tremblay" },
+    "vendeur_ref": { "nas_vendeur": "VEN015", "nom_complet": "Jean Leclerc" },
+    "produit_ref": { "id_compte_sql": "C004", "date_achat": "2024-03-01" },
+    "clauses_contrat": { "taux_interet": 0.050, "terme_ans": 7, "conditions_speciales": "Fonds écologique" },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C005-AVIE-22",
+    "type_contrat": "Assurance-Vie",
+    "client_ref": { "nas_client": "CLI005", "nom_complet": "Émilie Gagnon" },
+    "vendeur_ref": { "nas_vendeur": "VEN015", "nom_complet": "Jean Leclerc" },
+    "produit_ref": { "id_compte_sql": "C005", "date_achat": "2022-07-10" },
+    "clauses_contrat": { "montant_assure": 500000, "beneficiaire": "Famille", "prime_mensuelle": 500 },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C006-REER-24",
+    "type_contrat": "REER",
+    "client_ref": { "nas_client": "CLI006", "nom_complet": "François Lefevre" },
+    "vendeur_ref": { "nas_vendeur": "VEN020", "nom_complet": "Sylvie Fortin" },
+    "produit_ref": { "id_compte_sql": "C006", "date_achat": "2024-04-01" },
+    "clauses_contrat": { "taux_interet": 0.055, "terme_ans": 10, "conditions_speciales": "Aucune" },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C007-AVIE-23",
+    "type_contrat": "Assurance-Vie",
+    "client_ref": { "nas_client": "CLI007", "nom_complet": "Gabrielle Côté" },
+    "vendeur_ref": { "nas_vendeur": "VEN010", "nom_complet": "Luc Dupont" },
+    "produit_ref": { "id_compte_sql": "C007", "date_achat": "2023-09-25" },
+    "clauses_contrat": { "montant_assure": 100000, "beneficiaire": "Fiducie", "prime_mensuelle": 150 },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C008-REER-24",
+    "type_contrat": "REER",
+    "client_ref": { "nas_client": "CLI008", "nom_complet": "Hugo Dubois" },
+    "vendeur_ref": { "nas_vendeur": "VEN025", "nom_complet": "Marie-Eve Roy" },
+    "produit_ref": { "id_compte_sql": "C008", "date_achat": "2024-05-15" },
+    "clauses_contrat": { "taux_interet": 0.048, "terme_ans": 5, "conditions_speciales": "Plan d'investissement équilibré" },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C009-AVIE-24",
+    "type_contrat": "Assurance-Vie",
+    "client_ref": { "nas_client": "CLI009", "nom_complet": "Isabelle Lavoie" },
+    "vendeur_ref": { "nas_vendeur": "VEN020", "nom_complet": "Sylvie Fortin" },
+    "produit_ref": { "id_compte_sql": "C009", "date_achat": "2024-01-05" },
+    "clauses_contrat": { "montant_assure": 300000, "beneficiaire": "Enfants", "prime_mensuelle": 350 },
+    "statut": "Actif"
+  },
+  {
+    "id_document": "CONTRAT-C010-REER-23",
+    "type_contrat": "REER",
+    "client_ref": { "nas_client": "CLI010", "nom_complet": "Julien Roy" },
+    "vendeur_ref": { "nas_vendeur": "VEN015", "nom_complet": "Jean Leclerc" },
+    "produit_ref": { "id_compte_sql": "C010", "date_achat": "2023-10-01" },
+    "clauses_contrat": { "taux_interet": 0.042, "terme_ans": 4, "conditions_speciales": "Rachat anticipé après 2 ans" },
+    "statut": "Actif"
+  }
+])

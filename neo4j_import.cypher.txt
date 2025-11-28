@@ -1,0 +1,55 @@
+// neo4j_import.cypher
+// NOTE : Assurez-vous d'avoir le fichier marketing_network.csv.csv dans le dossier 'import' de Neo4j
+
+// --- 0. NETTOYAGE (Si vous recommencez) ---
+MATCH (n) DETACH DELETE n;
+
+// --- 1. IMPORTATION DES CLIENTS (Transformation de 'Contact' en 'Client') ---
+// Assurez-vous d'utiliser le bon FIELDTERMINATOR pour votre CSV (ici, un point-virgule ';')
+LOAD CSV WITH HEADERS FROM 'file:///marketing_network.csv.csv' AS row FIELDTERMINATOR ';'
+WITH row
+// Créer ou Modifier le nœud en 'Client'
+MERGE (c:Client {nas: 'CLI' + row.id})
+// Ajouter les propriétés
+SET c.name = row.name, 
+    c.age = toInteger(row.age),
+    c.city = row.city,
+    c.job = row.job,
+    c.has_REER = CASE WHEN row.has_REER = 'True' THEN true ELSE false END
+RETURN count(c);
+
+// --- 2. CRÉATION DES VENDEURS ---
+UNWIND range(1, 10) AS i
+MERGE (v:Vendeur {nas: 'VEN' + toString(i)})
+SET v.name = 'Vendeur ' + toString(i)
+RETURN count(v);
+
+// --- 3. CRÉATION DES NŒUDS PRODUITS (pour les clients qui ont un REER) ---
+MATCH (c:Client) 
+WHERE c.has_REER = true
+// Le nœud produit est identifié par le client qui le détient
+MERGE (p:Produit {id: 'REER-' + c.nas})
+// Création de la relation DÉTIENT
+MERGE (c)-[:DÉTIENT]->(p)
+RETURN count(p);
+
+// --- 4. LIEN DES VENDEURS AUX PRODUITS (Relation A_VENDU - Aléatoire pour la démo) ---
+// Lie aléatoirement les vendeurs VEN1-VEN10 aux produits REER
+MATCH (p:Produit)
+WITH p, rand() AS random_value
+// Choisir un vendeur aléatoire (entre 1 et 10)
+MATCH (v:Vendeur {nas: 'VEN' + toString(toInteger(random_value * 10) + 1)})
+// Création de la relation A_VENDU
+MERGE (v)-[:A_VENDU]->(p)
+RETURN count(*);
+
+// --- 5. CRÉATION DES RELATIONS D'AMITIÉ (Réseau Social) ---
+LOAD CSV WITH HEADERS FROM 'file:///marketing_network.csv.csv' AS row FIELDTERMINATOR ';'
+WITH row
+// Si 'friend_of' est renseigné, créer la relation
+WHERE row.friend_of IS NOT NULL
+MATCH (c1:Client {nas: 'CLI' + row.id})
+MATCH (c2:Client {nas: 'CLI' + row.friend_of})
+// Création de la relation AMIS_AVEC
+MERGE (c1)-[:AMIS_AVEC]->(c2)
+RETURN count(*);
